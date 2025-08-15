@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista de Canciones</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      margin: 50px auto;
+      background-color: #fff;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    a.create-btn {
+      display: inline-block;
+      padding: 10px 15px;
+      margin-bottom: 15px;
+      background-color: #28a745;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+
+    a.create-btn:hover {
+      background-color: #218838;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #007BFF;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+
+    tr:hover {
+      background-color: #e9f5ff;
+    }
+
+    td a {
+      margin-right: 5px;
+      color: #007BFF;
+      text-decoration: none;
+    }
+
+    td a:hover {
+      text-decoration: underline;
+    }
+
+    td a.delete-btn {
+      color: #dc3545;
+      font-weight: bold;
+    }
+
+    td a.delete-btn:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Lista de Canciones</h1>
+
+  <a th:href="@{/canciones/nuevo}" class="create-btn">Nueva Canción</a>
+
+  <table>
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Título</th>
+      <th>Duración</th>
+      <th>Artista</th>
+      <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="cancion : ${canciones}">
+      <td th:text="${cancion.idCancion}"></td>
+      <td th:text="${cancion.titulo}"></td>
+      <td th:text="${cancion.duracion}"></td>
+      <td th:text="${cancion.artista.nombreArtista}"></td>
+      <td>
+        <a th:href="@{/canciones/editar/{id}(id=${cancion.idCancion})}">Editar</a> |
+        <a th:href="@{/canciones/eliminar/{id}(id=${cancion.idCancion})}"
+           class="delete-btn"
+           onclick="return confirm('¿Estás seguro de eliminar esta canción?');">
+          Eliminar
+        </a>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

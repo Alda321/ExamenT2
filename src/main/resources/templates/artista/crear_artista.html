@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Crear Artista</title>
+</head>
+<body>
+<h2>Crear Nuevo Artista</h2>
+
+<form th:action="@{/artistas/guardar}" th:object="${artista}" method="post">
+  <label>Nombre:</label>
+  <input type="text" th:field="*{nombreArtista}" required/><br/><br/>
+
+  <label>País de origen:</label>
+  <input type="text" th:field="*{paisOrigen}" /><br/><br/>
+
+  <label>Género musical:</label>
+  <input type="text" th:field="*{generoMusical}" /><br/><br/>
+
+  <label>Fecha de debut:</label>
+  <input type="date" th:field="*{fechaDebut}" /><br/><br/>
+
+  <button type="submit">Guardar Artista</button>
+</form>
+</body>
+</html>
